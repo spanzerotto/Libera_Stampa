@@ -1,23 +1,25 @@
 --WORK ROLE
-select p.name as person, wr."role", w.name work, w.first_publication_date 
+select p.name as person, wr.role, w.name work, w.first_publication_date 
 from "work" w, work_role wr, person p
 where p.pk_person = wr.fk_person 
 and w.pk_work = wr.fk_work;
 
 --ARTICLE ROLE
-select p.name as person, an."name_as_published", a.article_title
-from article a, author_name an, person p
+select p.name as person, an.name_as_published, a.article_title, i.date
+from article a, author_name an, person p, issue i
 where p.pk_person = an.fk_person
-and a.pk_article = an.fk_article;
+and a.pk_article = an.fk_article
+and i.pk_issue = a.fk_issue;
+
 
 --ROLE IN ORGANISATION
-select p.name as person, r."role_type", r.begin_date, r.end_date, o.name 
+select p.name as person, r.role_type, r.begin_date, r.end_date, o.name 
 from organisation o, role r, person p
 where p.pk_person = r.fk_person
 and o.pk_organisation = r.fk_organisation;
 
 --ROLE IN PERIODICAL
-select p.name as person, rl."relation_type", rl.begin_date, rl.end_date, pd.name 
+select p.name as person, rl.relation_type, rl.begin_date, rl.end_date, pd.name 
 from periodical pd, relation rl, person p
 where p.pk_person = rl.fk_person
 and pd.pk_periodical = rl.fk_periodical;
