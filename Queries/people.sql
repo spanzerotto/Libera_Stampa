@@ -27,3 +27,11 @@ select p.name as person, rl.relation_type, rl.begin_date, rl.end_date, pd.name
 from periodical pd, relation rl, person p
 where p.pk_person = rl.fk_person
 and pd.pk_periodical = rl.fk_periodical;
+
+--ARTICLE ROLE WITH BIRTH PLACE
+select p.name as person, an.name_as_published, a.article_title, i.date,gp.name, gp.country
+from article a, author_name an, person p, issue i
+left join geographical_place gp on fk_birth_place = gp.pk_geographical_place
+where p.pk_person = an.fk_person
+and a.pk_article = an.fk_article
+and i.pk_issue = a.fk_issue;
