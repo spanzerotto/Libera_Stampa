@@ -1,3 +1,7 @@
+--BIOGRAPHICAL INFORMATION
+SELECT p.name, p.date_birth, p.date_death, p.gender, gp.name AS "luogo nascita", gp.country AS "stato nascita" from person p
+left join geographical_place gp on fk_birth_place = gp.pk_geographical_place
+
 --WORK ROLE
 select p.name as person, wr.role, w.name work, w.first_publication_date 
 from "work" w, work_role wr, person p
