@@ -9,6 +9,18 @@ FROM article a
 	left join issue i on i.pk_issue = a.fk_issue
 	WHERE wm.fk_work IS NOT NULL;
 
+--OPERE RIPRODOTTE PER INTERO
+SELECT w.name, m.mention_type, a.article_title
+FROM mention m
+left join work w ON w.pk_work = m.fk_work
+left join article a ON a.pk_article = m.fk_article
+WHERE m.mention_type = "totale";
+
+--OPERE LETTERARIE PRESENTI NEL DB
+SELECT w.pk_work, w.name, w.description, w.first_publication_date , w.fk_main_work 
+FROM work w
+WHERE w.type_work IS "letterario";
+
 
 --INFO PUBBLICAZIONE DI UN'OPERA
 SELECT distinct w.name AS "titolo", w.description, w.first_publication_date, o.name AS "editore"
