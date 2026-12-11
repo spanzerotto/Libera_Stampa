@@ -35,3 +35,13 @@ left join geographical_place gp on fk_birth_place = gp.pk_geographical_place
 where p.pk_person = an.fk_person
 and a.pk_article = an.fk_article
 and i.pk_issue = a.fk_issue;
+
+
+--PROVENIENZA AUTORI OPERE LETT MENZIONATE
+SELECT  p.name, w.name AS "titolo", gp.country AS "stato origine" , m.mention_type 
+FROM person p
+LEFT JOIN geographical_place gp ON p.fk_birth_place = gp.pk_geographical_place
+LEFT JOIN work_role wr ON p.pk_person = wr.fk_person
+LEFT JOIN work w ON w.pk_work = wr.fk_work
+LEFT JOIN mention m ON w.pk_work = m.fk_work 
+WHERE w.type_work = "letterario";
